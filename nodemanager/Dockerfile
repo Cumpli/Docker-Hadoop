@@ -13,6 +13,7 @@ RUN sed -i 's/http:\/\/archive\.debian\.org\/debian/https:\/\/deb.debian.org\/de
 
 RUN sed -i 's/stretch/buster/g' /etc/apt/sources.list
 
+RUN printf "deb http://archive.debian.org/debian buster main\ndeb http://archive.debian.org/debian-security buster/updates main\n" > /etc/apt/sources.list && echo "Acquire::Check-Valid-Until false;" > /etc/apt/apt.conf.d/99archive
 RUN apt update
 RUN apt install -y --no-install-recommends \
   python3 python3-pip \
